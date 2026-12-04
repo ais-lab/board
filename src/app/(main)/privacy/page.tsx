@@ -88,8 +88,8 @@ export default function PrivacyPage() {
           Everything is stored in Google services (Drive, Sheets, Gmail and Apps
           Script) under the lab&rsquo;s Google account. The board has no other
           server, and uses no analytics or ads. Your browser keeps your sign-in
-          for about an hour, or until you sign out. Google&rsquo;s sign-in is
-          covered by the{" "}
+          until you sign out, or until 30 days pass without a visit.
+          Google&rsquo;s sign-in is covered by the{" "}
           <a
             href="https://policies.google.com/privacy"
             className="underline"
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           .
           <br />
           すべての情報は研究室のGoogleアカウントのGoogleサービス（ドライブ、スプレッドシート、Gmail、Apps
-          Script）に保存されます。それ以外のサーバーはなく、アクセス解析や広告も使いません。ログイン状態はサインアウトするか約1時間たつまでブラウザに保存されます。Googleログインには
+          Script）に保存されます。それ以外のサーバーはなく、アクセス解析や広告も使いません。ログイン状態はサインアウトするか、30日間アクセスがないまでブラウザに保存されます。Googleログインには
           Google のプライバシーポリシーが適用されます。
         </p>
       </Section>
