@@ -3,7 +3,7 @@ import type { EmblaCarouselType } from "embla-carousel"
 
 import { BaseDisplayItem } from "@/types/models"
 
-// The board refetches Drive every 30 seconds and hands the carousels a new
+// The board refetches Drive every couple of minutes and hands the carousels a new
 // array each time, even when nothing changed. Timers keyed on that array
 // restarted on every refetch, so a slide or countdown shown for 30 seconds or
 // more never moved on. Keying them on the items' ids and times instead keeps

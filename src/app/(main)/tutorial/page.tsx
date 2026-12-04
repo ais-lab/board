@@ -536,10 +536,10 @@ export default function GuidePage() {
             </Step>
             <Step n={3} title="Upload it / アップロードする">
               <p className="text-muted-foreground">
-                Drop the file into the folder. The board checks every 30
-                seconds, so it appears within a minute. To take it down early,
-                delete or rename the file. /
-                フォルダにファイルを入れてください。ボードは30秒ごとに確認するので、1分以内に表示されます。早めに消したい場合は、ファイルを削除または名前を変更してください。
+                Drop the file into the folder. The board checks every two
+                minutes, so it appears within two minutes. To take it down
+                early, delete or rename the file. /
+                フォルダにファイルを入れてください。ボードは2分ごとに確認するので、2分以内に表示されます。早めに消したい場合は、ファイルを削除または名前を変更してください。
               </p>
             </Step>
           </ol>
@@ -899,9 +899,9 @@ export default function GuidePage() {
         </li>
         <li>
           Dates follow the local date of the screen showing the board. The
-          dashboard polls Drive every 30 seconds, so updates appear within a
-          minute. /
-          日付はボードを表示している端末のローカル日付に従います。ボードは30秒ごとにDriveを確認し、1分以内に更新が
+          dashboard polls Drive every two minutes, so updates appear within two
+          minutes. /
+          日付はボードを表示している端末のローカル日付に従います。ボードは2分ごとにDriveを確認し、2分以内に更新が
           反映されます。
         </li>
       </ul>

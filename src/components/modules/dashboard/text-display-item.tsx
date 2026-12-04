@@ -4,7 +4,6 @@ import rehypeRaw from "rehype-raw"
 import remarkBreaks from "remark-breaks"
 
 import { BaseDisplayItem } from "@/types/models"
-import { duration } from "@/lib/utils/duration"
 import IosLoadingSpinner from "@/components/common/ios-loading-spinner"
 
 interface Props {
@@ -14,7 +13,6 @@ interface Props {
 const TextDisplayItem = ({ displayItem }: Props) => {
   const { data: text, isLoading: isTextLoading } = useTextItem({
     displayItem,
-    refetchInterval: duration.seconds(45),
   })
 
   if (isTextLoading)

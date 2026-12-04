@@ -67,9 +67,6 @@ export const MembersPanel = () => {
 
 const MemberLists = () => {
   const { data: members, isLoading, error } = useMembers(true)
-  const decide = useDecideMember()
-  const setRole = useSetMemberRole()
-  const remove = useRemoveMember()
 
   if (isLoading)
     return <p className="text-sm text-muted-foreground">Loading…</p>
@@ -78,21 +75,6 @@ const MemberLists = () => {
   const pending = members?.filter((m) => m.status === "pending") ?? []
   const approved = members?.filter((m) => m.status === "approved") ?? []
   const declined = members?.filter((m) => m.status === "rejected") ?? []
-
-  const who = (m: Member) => (
-    <div className="min-w-0 flex-1">
-      <p className="truncate font-medium">{m.name || m.email}</p>
-      <p className="truncate text-xs text-muted-foreground">
-        {m.name ? m.email : ""}
-        {m.requestedAt && m.status === "pending"
-          ? ` · asked ${dayjsConfig(m.requestedAt).format("MMM D, HH:mm")}`
-          : ""}
-      </p>
-      {m.note && m.status === "pending" && (
-        <p className="mt-1 text-sm">&ldquo;{m.note}&rdquo;</p>
-      )}
-    </div>
-  )
 
   return (
     <div className="space-y-6 text-sm">
@@ -108,31 +90,7 @@ const MemberLists = () => {
         )}
         <ul className="list-none divide-y divide-border pl-0">
           {pending.map((m) => (
-            <li key={m.email} className="flex items-start gap-3 py-2">
-              {who(m)}
-              <Button
-                size="sm"
-                onClick={() =>
-                  decide
-                    .mutateAsync({ email: m.email, status: "approved" })
-                    .then(() => toast.success(`${m.email} can now post`))
-                    .catch(onError)
-                }
-              >
-                Approve
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() =>
-                  decide
-                    .mutateAsync({ email: m.email, status: "rejected" })
-                    .catch(onError)
-                }
-              >
-                Decline
-              </Button>
-            </li>
+            <PendingRow key={m.email} member={m} />
           ))}
         </ul>
       </section>
@@ -141,41 +99,7 @@ const MemberLists = () => {
         <h3 className="mb-2 text-sm font-semibold">Members</h3>
         <ul className="list-none divide-y divide-border pl-0">
           {approved.map((m) => (
-            <li key={m.email} className="flex items-center gap-3 py-2">
-              {who(m)}
-              <Badge variant={m.role === "admin" ? "default" : "outline"}>
-                {m.owner ? "owner" : m.role}
-              </Badge>
-              {!m.owner && (
-                <>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() =>
-                      setRole
-                        .mutateAsync({
-                          email: m.email,
-                          role: m.role === "admin" ? "member" : "admin",
-                        })
-                        .catch(onError)
-                    }
-                  >
-                    {m.role === "admin" ? "Make member" : "Make admin"}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() =>
-                      window.confirm(
-                        `Remove ${m.email}? They can ask again.`
-                      ) && remove.mutateAsync({ email: m.email }).catch(onError)
-                    }
-                  >
-                    Remove
-                  </Button>
-                </>
-              )}
-            </li>
+            <MemberRow key={m.email} member={m} />
           ))}
         </ul>
       </section>
@@ -185,24 +109,137 @@ const MemberLists = () => {
           <h3 className="mb-2 text-sm font-semibold">Declined</h3>
           <ul className="list-none divide-y divide-border pl-0">
             {declined.map((m) => (
-              <li key={m.email} className="flex items-center gap-3 py-2">
-                {who(m)}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    decide
-                      .mutateAsync({ email: m.email, status: "approved" })
-                      .catch(onError)
-                  }
-                >
-                  Approve
-                </Button>
-              </li>
+              <DeclinedRow key={m.email} member={m} />
             ))}
           </ul>
         </section>
       )}
     </div>
+  )
+}
+
+const Who = ({ member: m }: { member: Member }) => (
+  <div className="min-w-0 flex-1">
+    <p className="truncate font-medium">{m.name || m.email}</p>
+    <p className="truncate text-xs text-muted-foreground">
+      {m.name ? m.email : ""}
+      {m.requestedAt && m.status === "pending"
+        ? ` · asked ${dayjsConfig(m.requestedAt).format("MMM D, HH:mm")}`
+        : ""}
+    </p>
+    {m.note && m.status === "pending" && (
+      <p className="mt-1 text-sm">&ldquo;{m.note}&rdquo;</p>
+    )}
+  </div>
+)
+
+// Each row has its own mutations, so the button that was pressed shows a
+// spinner and the row's other buttons wait, while other rows stay usable.
+
+const PendingRow = ({ member: m }: { member: Member }) => {
+  const decide = useDecideMember()
+  const choice = decide.isPending ? decide.variables?.status : undefined
+
+  return (
+    <li className="flex items-start gap-3 py-2">
+      <Who member={m} />
+      <Button
+        size="sm"
+        isLoading={choice === "approved"}
+        disabled={decide.isPending}
+        onClick={() =>
+          decide
+            .mutateAsync({ email: m.email, status: "approved" })
+            .then(() => toast.success(`${m.email} can now post`))
+            .catch(onError)
+        }
+      >
+        Approve
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        isLoading={choice === "rejected"}
+        disabled={decide.isPending}
+        onClick={() =>
+          decide
+            .mutateAsync({ email: m.email, status: "rejected" })
+            .then(() => toast.success(`Declined ${m.email}`))
+            .catch(onError)
+        }
+      >
+        Decline
+      </Button>
+    </li>
+  )
+}
+
+const MemberRow = ({ member: m }: { member: Member }) => {
+  const setRole = useSetMemberRole()
+  const remove = useRemoveMember()
+  const busy = setRole.isPending || remove.isPending
+
+  return (
+    <li className="flex items-center gap-3 py-2">
+      <Who member={m} />
+      <Badge variant={m.role === "admin" ? "default" : "outline"}>
+        {m.owner ? "owner" : m.role}
+      </Badge>
+      {!m.owner && (
+        <>
+          <Button
+            size="sm"
+            variant="ghost"
+            isLoading={setRole.isPending}
+            disabled={busy}
+            onClick={() =>
+              setRole
+                .mutateAsync({
+                  email: m.email,
+                  role: m.role === "admin" ? "member" : "admin",
+                })
+                .catch(onError)
+            }
+          >
+            {m.role === "admin" ? "Make member" : "Make admin"}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            isLoading={remove.isPending}
+            disabled={busy}
+            onClick={() =>
+              window.confirm(`Remove ${m.email}? They can ask again.`) &&
+              remove.mutateAsync({ email: m.email }).catch(onError)
+            }
+          >
+            Remove
+          </Button>
+        </>
+      )}
+    </li>
+  )
+}
+
+const DeclinedRow = ({ member: m }: { member: Member }) => {
+  const decide = useDecideMember()
+
+  return (
+    <li className="flex items-center gap-3 py-2">
+      <Who member={m} />
+      <Button
+        size="sm"
+        variant="outline"
+        isLoading={decide.isPending}
+        onClick={() =>
+          decide
+            .mutateAsync({ email: m.email, status: "approved" })
+            .then(() => toast.success(`${m.email} can now post`))
+            .catch(onError)
+        }
+      >
+        Approve
+      </Button>
+    </li>
   )
 }

@@ -12,7 +12,7 @@ Live: [ais-lab.github.io/AIS-Dashboard](https://ais-lab.github.io/AIS-Dashboard/
 2. The first time, click **Request access**. The request goes to
    `ais.aislab@gmail.com`, and you get an email once you are approved.
 3. Add an image, a text slide or a countdown, and pick the dates. It is on the
-   screen within a minute.
+   screen within two minutes.
 
 People with Editor access to the Drive folder can also add files directly; see
 the [guide](https://ais-lab.github.io/AIS-Dashboard/tutorial/).
@@ -94,7 +94,7 @@ guides call this the OAuth consent screen.
    - Request access, and check that the email reaches `ais.aislab@gmail.com`.
    - Approve it in `/admin`, and check that the second account gets the
      approval email.
-   - Post a test item, wait for it on the board (up to a minute), then delete
+   - Post a test item, wait for it on the board (up to two minutes), then delete
      it on `/upload`.
 
 ### 5. Set up the monitor
@@ -155,7 +155,7 @@ own; admins can change anything.
 
 ## What it does
 
-- Polls a Google Drive folder every 30s and renders its contents:
+- Polls a Google Drive folder every 2 minutes and renders its contents:
   - Images → fullscreen slide with blurred background fill
   - Text / Markdown → rendered slide
   - JSON → countdown event card

@@ -6,6 +6,8 @@ export interface BaseDisplayItem {
   type: "event" | "image" | "text" | "folder"
   weight?: number
   displaySeconds?: number
+  // Drive's last edit time. Contents are cached until it changes.
+  modifiedTime?: string
 }
 
 export interface FolderItem extends BaseDisplayItem {

@@ -107,7 +107,7 @@ export const UploadForm = () => {
                 data: await textToBase64(eventToJson(event)),
               }
       await upload.mutateAsync({ filename, ...payload })
-      toast.success("Posted. It shows up within a minute.")
+      toast.success("Posted. It shows up within two minutes.")
       reset()
     } catch (err) {
       toast.error((err as Error).message || "Upload failed")

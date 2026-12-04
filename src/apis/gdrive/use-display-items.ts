@@ -22,15 +22,22 @@ const getDisplayType = (mimeType: string) => {
   return "text"
 }
 
-const getDisplayItems = async (level = 0, folderId = "") => {
+const getDisplayItems = async (
+  level = 0,
+  folderId = "",
+  signal?: AbortSignal
+): Promise<BaseDisplayItem[]> => {
   if (level > 1) return []
 
-  const rawItems = await listDriveFolder(folderId || getActiveFolderId())
+  const rawItems = await listDriveFolder(
+    folderId || getActiveFolderId(),
+    signal
+  )
   const items: BaseDisplayItem[] = []
   const nowIso = todayIso()
 
   for (const file of rawItems.files) {
-    const { id, name, mimeType } = file
+    const { id, name, mimeType, modifiedTime } = file
     const parsed = parseFilename(name)
     if (!parsed.from || !parsed.to) continue
     if (parsed.from > parsed.to) continue
@@ -43,7 +50,7 @@ const getDisplayItems = async (level = 0, folderId = "") => {
     const to = `${parsed.to}T00:00:00`
 
     if (itemType === "folder") {
-      const subItems = await getDisplayItems(level + 1, id)
+      const subItems = await getDisplayItems(level + 1, id, signal)
       items.push({
         id,
         name,
@@ -51,6 +58,7 @@ const getDisplayItems = async (level = 0, folderId = "") => {
         from,
         to,
         displaySeconds: parsed.displaySeconds,
+        modifiedTime,
         items: subItems,
       } as FolderItem)
     } else {
@@ -62,6 +70,7 @@ const getDisplayItems = async (level = 0, folderId = "") => {
         to,
         weight: parsed.weight,
         displaySeconds: parsed.displaySeconds,
+        modifiedTime,
       })
     }
   }
@@ -79,9 +88,9 @@ const dropPastEvents = async (
       if (item.type !== "event") return item
       try {
         const event = await queryClient.fetchQuery({
-          queryKey: displayItemKeys.event(item.id),
+          queryKey: displayItemKeys.event(item.id, item.modifiedTime),
           queryFn: () => getCountDownEvent({ displayItem: item }),
-          staleTime: duration.seconds(30),
+          staleTime: Infinity,
         })
         return isEventOver(event.date) ? null : item
       } catch {
@@ -101,7 +110,8 @@ export const useDisplayItems = (options?: UseDisplayItemsOptions) => {
   const queryClient = useQueryClient()
   return useQuery({
     queryKey: displayItemKeys.all(),
-    queryFn: async () => dropPastEvents(await getDisplayItems(), queryClient),
+    queryFn: async ({ signal }) =>
+      dropPastEvents(await getDisplayItems(0, "", signal), queryClient),
     ...options,
   })
 }

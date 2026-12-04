@@ -29,9 +29,12 @@ const isDemoMode = (): boolean => {
 }
 
 export default function MainPage() {
+  // Every two minutes: each check is a Drive request, and Google blocks
+  // networks that send too many. Contents are only fetched again when a file
+  // changes (see displayItemKeys).
   const refetchInterval = isDemoMode()
     ? duration.seconds(10)
-    : duration.seconds(30)
+    : duration.minutes(2)
 
   const {
     data: displayItems,
