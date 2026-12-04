@@ -13,6 +13,8 @@
  *                 access requests (default: DEFAULT_ADMIN_EMAIL)
  *   SITE_URL      Public board URL, used in notification emails (optional)
  *   SHEET_ID      Members sheet, created by setup() (set automatically)
+ *   SESSION_SECRET Signs sign-in sessions (set automatically). Deleting it
+ *                 signs everyone out.
  */
 
 var DEFAULT_ADMIN_EMAIL = "ais.aislab@gmail.com"
@@ -20,6 +22,14 @@ var MEMBER_COLUMNS = ["email", "name", "role", "status", "note", "requestedAt", 
 var UPLOADED_BY_PREFIX = "Uploaded via AIS Board by "
 var EDITABLE_TEXT_TYPES = ["text/plain", "text/markdown", "application/json"]
 var SHEET_TRIGGER = "onMembersSheetEdit"
+
+// After one Google sign-in, people get a session from this script instead of
+// Google's one-hour token. A session ends after SESSION_IDLE_DAYS without a
+// visit; any visit to a session older than SESSION_RENEW_SECONDS gets a fresh
+// one, so people who keep using the board stay signed in.
+var SESSION_PREFIX = "s1."
+var SESSION_IDLE_DAYS = 30
+var SESSION_RENEW_SECONDS = 24 * 60 * 60
 
 // ---------------------------------------------------------------------------
 // Entry points
@@ -33,8 +43,10 @@ function doPost(e) {
     var req = JSON.parse((e && e.postData && e.postData.contents) || "{}")
     var handler = ACTIONS[req.action]
     if (!handler) throw apiError_("unknown_action", "Unknown action: " + req.action)
-    var account = account_(verifyToken_(req.token))
-    return json_({ ok: true, data: handler(account, req) })
+    var user = verifyToken_(req.token)
+    var out = { ok: true, data: handler(account_(user), req) }
+    if (needsNewSession_(user)) out.session = signSession_(user)
+    return json_(out)
   } catch (err) {
     return json_({ ok: false, code: err.code || "error", error: String(err.message || err) })
   }
@@ -248,6 +260,7 @@ var ACTIONS = {
 
 function verifyToken_(token) {
   if (!token) throw apiError_("signed_out", "Sign in first")
+  if (String(token).indexOf(SESSION_PREFIX) === 0) return verifySession_(token)
   var cache = CacheService.getScriptCache()
   var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, token)
   var key = "tok:" + Utilities.base64EncodeWebSafe(digest)
@@ -271,6 +284,57 @@ function verifyToken_(token) {
   var ttl = Math.min(600, Number(info.exp) - Math.floor(Date.now() / 1000))
   if (ttl > 0) cache.put(key, JSON.stringify(user), ttl)
   return user
+}
+
+// Sessions look like a Google token (prefix.payload.signature), so the site
+// reads the email and expiry from them the same way.
+function signSession_(user) {
+  var now = Math.floor(Date.now() / 1000)
+  var payload = Utilities.base64EncodeWebSafe(
+    JSON.stringify({
+      email: user.email,
+      name: user.name,
+      picture: user.picture,
+      iat: now,
+      exp: now + SESSION_IDLE_DAYS * 24 * 60 * 60,
+    }),
+    Utilities.Charset.UTF_8
+  )
+  return SESSION_PREFIX + payload + "." + sessionSignature_(payload)
+}
+
+function verifySession_(token) {
+  var parts = String(token).slice(SESSION_PREFIX.length).split(".")
+  if (parts.length !== 2 || parts[1] !== sessionSignature_(parts[0])) {
+    throw apiError_("signed_out", "Please sign in again")
+  }
+  var p = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString("UTF-8"))
+  if (!(p.exp * 1000 > Date.now())) throw apiError_("signed_out", "Signed out after a long time away")
+  return { email: normalizeEmail_(p.email), name: p.name || "", picture: p.picture || "", sessionIssuedAt: p.iat }
+}
+
+// Google tokens are swapped for a session; old sessions for a fresh one.
+function needsNewSession_(user) {
+  if (!user.sessionIssuedAt) return true
+  return Math.floor(Date.now() / 1000) - user.sessionIssuedAt >= SESSION_RENEW_SECONDS
+}
+
+function sessionSignature_(payload) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(payload, sessionSecret_()))
+}
+
+function sessionSecret_() {
+  var props = PropertiesService.getScriptProperties()
+  var secret = props.getProperty("SESSION_SECRET")
+  if (secret) return secret
+  // Locked so two first visits can't each make a secret.
+  return withLock_(function () {
+    var existing = props.getProperty("SESSION_SECRET")
+    if (existing) return existing
+    var created = Utilities.getUuid() + Utilities.getUuid()
+    props.setProperty("SESSION_SECRET", created)
+    return created
+  })
 }
 
 function account_(user) {

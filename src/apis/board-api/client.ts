@@ -59,7 +59,8 @@ export const isBoardApiConfigured = (): boolean =>
 // repeated upload is a second file.
 
 type Reply =
-  | { ok: true; data: unknown }
+  // session: a fresh sign-in session from the script, to use from now on.
+  | { ok: true; data: unknown; session?: string }
   | { ok: false; code: string; error: string }
 
 type Hedge = { everyMs: number; copies: number; deadlineMs: number }
@@ -185,6 +186,7 @@ export const callBoardApi = async <T>(
     if (reply.code === "signed_out") setToken(null)
     throw new ApiError(reply.code, reply.error)
   }
+  if (reply.session) setToken(reply.session)
   return reply.data as T
 }
 

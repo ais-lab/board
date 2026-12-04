@@ -6,6 +6,8 @@ import { env } from "@/env.mjs"
 
 // Sign in with Google (Google Identity Services). Only the ID token is used:
 // it proves the email to the Apps Script API, and no Google scopes are asked.
+// The API swaps that one-hour token for its own session, which lasts until
+// 30 days without a visit (see SESSION_IDLE_DAYS in apps-script/Code.gs).
 // With NEXT_PUBLIC_GOOGLE_CLIENT_ID=dev, tokens are "dev:<email>" instead, for
 // apps-script/dev/server.mjs.
 
@@ -45,6 +47,8 @@ const decodeToken = (token: string): SignedInUser | null => {
 }
 
 const signedOut: AuthState = { token: null, user: null }
+// setTimeout runs at once for delays over about 24.8 days.
+const MAX_TIMER_MS = 2 ** 31 - 1
 let state: AuthState | null = null
 const listeners = new Set<() => void>()
 let expiryTimer: ReturnType<typeof setTimeout> | undefined
@@ -56,9 +60,10 @@ const assign = (token: string | null) => {
   state = valid ? { token, user } : signedOut
   clearTimeout(expiryTimer)
   if (valid && Number.isFinite(user.exp)) {
+    const delay = user.exp * 1000 - Date.now() - 60_000
     expiryTimer = setTimeout(
-      () => setToken(null),
-      user.exp * 1000 - Date.now() - 60_000
+      () => (delay > MAX_TIMER_MS ? assign(token) : setToken(null)),
+      Math.min(delay, MAX_TIMER_MS)
     )
   }
 }

@@ -7,7 +7,7 @@
 //
 //   node apps-script/dev/server.mjs        (listens on http://127.0.0.1:8787)
 
-import { createHash, randomUUID } from "node:crypto"
+import { createHash, createHmac, randomUUID } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { createServer } from "node:http"
 import { dirname, join } from "node:path"
@@ -254,13 +254,19 @@ const services = {
   },
   Utilities: {
     DigestAlgorithm: { SHA_256: "sha256" },
+    Charset: { UTF_8: "utf8" },
     computeDigest: (alg, s) => createHash(alg).update(s).digest(),
-    base64EncodeWebSafe: (buf) => Buffer.from(buf).toString("base64url"),
+    computeHmacSha256Signature: (value, key) =>
+      createHmac("sha256", key).update(value).digest(),
+    base64EncodeWebSafe: (data) => Buffer.from(data).toString("base64url"),
     base64Decode: (s) => Buffer.from(s, "base64"),
+    base64DecodeWebSafe: (s) => Buffer.from(s, "base64url"),
+    getUuid: () => randomUUID(),
     newBlob: (bytes, mimeType, name) => ({
       bytes: Buffer.from(bytes),
       mimeType,
       name,
+      getDataAsString: () => Buffer.from(bytes).toString("utf8"),
     }),
   },
   UrlFetchApp: {
@@ -286,7 +292,13 @@ const services = {
   },
   MailApp: {
     sendEmail(to, subject, body, options = {}) {
-      outbox.push({ to, subject, body, ...options, at: new Date().toISOString() })
+      outbox.push({
+        to,
+        subject,
+        body,
+        ...options,
+        at: new Date().toISOString(),
+      })
       console.log(`[mail] to=${to} subject="${subject}"`)
     },
   },
