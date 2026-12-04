@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { BOARD_ADMIN_EMAIL } from "@/config/site"
-import { Button } from "@/components/ui/button"
 
 // Linked from the Google sign-in consent screen, which requires a public
 // privacy policy before the sign-in app can be published.
@@ -35,14 +34,7 @@ const Mail = () => (
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
-      <div className="mb-2 flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-bold">Privacy / プライバシー</h1>
-        <Link href="/">
-          <Button variant="ghost" size="sm">
-            Back to board
-          </Button>
-        </Link>
-      </div>
+      <h1 className="mb-2 text-3xl font-bold">Privacy / プライバシー</h1>
       <p className="text-sm text-muted-foreground">
         AIS Board shows lab news on the monitor of AIS Lab, Ritsumeikan
         University. This page explains what it keeps when you sign in to post.

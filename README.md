@@ -196,11 +196,12 @@ The dashboard fetches images and text/JSON directly from
 | `/`         | The board itself                                       |
 | `/upload`   | Sign in, request access, post and manage your items    |
 | `/tutorial` | Filename guide + interactive generator                 |
-| `/admin`    | Approve members, folder override (this browser), folder contents preview, setup checklist |
+| `/admin`    | Approve members, see what's on the board, guides; folder settings folded away |
 | `/privacy`  | What signing in stores; linked from Google's sign-in screen |
 | `/setup`    | Monitor setup: copy-and-run command for Windows, Mac or Linux |
 
-The dashboard's hover overlay (bottom-left) links to these pages.
+On the board, moving the mouse or tapping shows a menu with Post and Admin
+for a few seconds. Every other page has a top bar with Board, Post and Admin.
 
 ## Environment variables
 

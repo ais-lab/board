@@ -444,16 +444,6 @@ export default function GuidePage() {
               Tour / ツアー
             </Button>
           </Link>
-          <Link href="/admin/">
-            <Button variant="outline" size="sm">
-              Admin / 管理
-            </Button>
-          </Link>
-          <Link href="/">
-            <Button variant="ghost" size="sm">
-              Back / 戻る
-            </Button>
-          </Link>
         </div>
       </div>
 

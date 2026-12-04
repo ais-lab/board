@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import { Check, Copy } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -93,16 +92,9 @@ export default function SetupPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-12">
-      <div className="mb-8 flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-bold">
-          Set up the monitor / モニターの設定
-        </h1>
-        <Link href="/">
-          <Button variant="ghost" size="sm">
-            Back to board
-          </Button>
-        </Link>
-      </div>
+      <h1 className="mb-8 text-3xl font-bold">
+        Set up the monitor / モニターの設定
+      </h1>
 
       <Tabs value={os} onValueChange={(v) => setOs(v as OS)}>
         <TabsList className="mb-6">

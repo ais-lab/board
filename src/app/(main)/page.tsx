@@ -1,17 +1,15 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import Link from "next/link"
 import { useDisplayItems } from "@/apis/gdrive/use-display-items"
 import AppIcon from "@assets/icon.png"
 
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { duration } from "@/lib/utils/duration"
-import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Icons } from "@/components/common/icons"
 import LoadingPage from "@/components/layouts/loading"
+import { BoardMenu } from "@/components/modules/dashboard/board-menu"
 import EventSlideShow from "@/components/modules/dashboard/event-slideshow"
 import Slideshow from "@/components/modules/dashboard/slideshow"
 import WeatherBadge from "@/components/modules/dashboard/weather-badge"
@@ -123,46 +121,7 @@ export default function MainPage() {
         </Label>
       </div>
 
-      <div className="fixed bottom-4 left-4 z-50 flex gap-2 opacity-0 transition-opacity duration-300 ease-in-out hover:opacity-100">
-        <Link href="/upload/">
-          <Button variant="outline" size="sm">
-            Upload
-          </Button>
-        </Link>
-        <Link href="/tour/">
-          <Button variant="outline" size="sm">
-            Tour
-          </Button>
-        </Link>
-        <Link href="/tutorial/">
-          <Button variant="outline" size="sm">
-            How to use
-          </Button>
-        </Link>
-        <Link href="/admin/">
-          <Button variant="outline" size="sm">
-            Admin
-          </Button>
-        </Link>
-      </div>
-
-      <Button
-        className="fixed bottom-4 right-4 z-50 opacity-0 transition-opacity duration-300 ease-in-out hover:opacity-100"
-        onClick={async () => {
-          try {
-            if (!document.fullscreenElement) {
-              await document.documentElement.requestFullscreen()
-            } else if (document.exitFullscreen) {
-              await document.exitFullscreen()
-            }
-          } catch (err) {
-            console.error("Fullscreen request/exit failed:", err)
-          }
-        }}
-      >
-        <Icons.fullScreen className="mr-2 size-4" />
-        Fullscreen
-      </Button>
+      <BoardMenu />
     </div>
   )
 }

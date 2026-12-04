@@ -105,10 +105,11 @@ export const AccessGate = ({
       {account.status === "approved" ? (
         children(account)
       ) : account.status === "pending" ? (
-        <Panel title="Request sent">
+        <Panel title="Waiting for approval">
           <Clock className="mx-auto size-8 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
-            You&rsquo;ll get an email once approved.
+            Your request went to <AdminEmail />. You&rsquo;ll get an email once
+            you&rsquo;re approved.
           </p>
         </Panel>
       ) : account.status === "rejected" ? (

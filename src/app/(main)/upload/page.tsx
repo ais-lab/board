@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
 import { AccessGate } from "@/components/modules/upload/access-gate"
 import { ItemList } from "@/components/modules/upload/item-list"
 import { UploadForm } from "@/components/modules/upload/upload-form"
@@ -10,14 +9,7 @@ import { UploadForm } from "@/components/modules/upload/upload-form"
 export default function UploadPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-bold">Post on the lab screen</h1>
-        <Link href="/">
-          <Button variant="ghost" size="sm">
-            Back to board
-          </Button>
-        </Link>
-      </div>
+      <h1 className="mb-6 text-3xl font-bold">Post on the lab screen</h1>
 
       <AccessGate>
         {(account) => (
