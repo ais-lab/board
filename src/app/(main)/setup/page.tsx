@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 // One-command kiosk setup for the computer behind the lab monitor, opened on
 // that computer itself: pick the OS, copy, paste, run.
 
-const RAW = "https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk"
+const RAW = "https://raw.githubusercontent.com/ais-lab/board/main/kiosk"
 
 const WINDOWS_INSTALL = `irm ${RAW}/install.ps1 | iex`
 const WINDOWS_REMOVE = `& ([scriptblock]::Create((irm ${RAW}/install.ps1))) -Uninstall`

@@ -1,17 +1,17 @@
 # One-command setup for the computer behind the board monitor (Windows 10/11).
 # Opens the board full screen now and at every login. No admin rights needed.
 #
-#   irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1 | iex
 #
 # To pass an option:
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1))) -Uninstall
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1))) -Uninstall
 #
 #   -Url <url>   Page to show (default: the live board)
 #   -NoStart     Set up only, the board opens at the next login
 #   -Uninstall   Undo everything this script set up
 
 param(
-  [string]$Url = "https://ais-lab.github.io/AIS-Dashboard/",
+  [string]$Url = "https://ais-lab.github.io/board/",
   [switch]$NoStart,
   [switch]$Uninstall
 )

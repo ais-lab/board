@@ -12,7 +12,7 @@ You can now post on the lab monitor yourself 🖥️
 
 It takes about a minute. You don't need Drive access or special file names.
 
-1. Open https://ais-lab.github.io/AIS-Dashboard/upload/ and sign in with Google.
+1. Open https://ais-lab.github.io/board/post and sign in with Google.
 2. First time only: click "Request access" and add a short note saying who you are. The request goes to ais.aislab@gmail.com, and you'll get an email once you're approved.
 3. Add an image, a short text or an event countdown, pick the dates, and post it.
 
@@ -32,7 +32,7 @@ Each request arrives at ais.aislab@gmail.com with the subject "AIS Board: access
 
 To approve or decline, use either one:
 
-- On the site: open https://ais-lab.github.io/AIS-Dashboard/admin/ and sign in as ais.aislab@gmail.com. Use Approve or Decline under "Who can post".
+- On the site: open https://ais-lab.github.io/board/admin/ and sign in as ais.aislab@gmail.com. Use Approve or Decline under "Who can post".
 - In the spreadsheet: open "AIS Board members" (the link is in the email) and set status to approved or rejected.
 
 Approved people get an email straight away and can start posting. Declined people get no email; they see it on the upload page.
@@ -45,7 +45,7 @@ The same page and spreadsheet are where you remove someone or make them an admin
 ```text
 AIS Board: setting up the monitor
 
-On the computer connected to the monitor, open https://ais-lab.github.io/AIS-Dashboard/setup/, copy the command and run it once. Nothing to download first.
+On the computer connected to the monitor, open https://ais-lab.github.io/board/setup/, copy the command and run it once. Nothing to download first.
 
 It opens the board full screen now and after every login. Then turn on automatic login (the page shows where), otherwise the board waits at the login screen after a restart.
 

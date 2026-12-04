@@ -636,10 +636,10 @@ export default function AdminPage() {
               Current repo → <strong>Settings</strong> → bottom →{" "}
               <strong>Transfer ownership</strong>. Type the new owner (e.g.{" "}
               <code>ais-lab</code>) and the new name (e.g.{" "}
-              <code>AIS-Dashboard</code>). / 現在のリポジトリ →{" "}
+              <code>board</code>). / 現在のリポジトリ →{" "}
               <strong>Settings</strong> → 一番下 →{" "}
               <strong>Transfer ownership</strong>。新しい所有者（例:{" "}
-              <code>ais-lab</code>）と新しい名前（例: <code>AIS-Dashboard</code>
+              <code>ais-lab</code>）と新しい名前（例: <code>board</code>
               ）を入力。
             </li>
             <li>
@@ -652,12 +652,12 @@ export default function AdminPage() {
               In the new repo: <strong>Settings</strong> →{" "}
               <strong>Pages</strong> → confirm{" "}
               <strong>Source: GitHub Actions</strong>. The Pages URL changes —
-              for <code>ais-lab/AIS-Dashboard</code> it becomes{" "}
-              <code>https://ais-lab.github.io/AIS-Dashboard/</code>{" "}
+              for <code>ais-lab/board</code> it becomes{" "}
+              <code>https://ais-lab.github.io/board/</code>{" "}
               (case-sensitive). / 新リポジトリで <strong>Settings</strong> →{" "}
               <strong>Pages</strong> → <strong>Source: GitHub Actions</strong>
-              を確認。Pages URLが変わります（<code>ais-lab/AIS-Dashboard</code>
-              なら <code>https://ais-lab.github.io/AIS-Dashboard/</code>
+              を確認。Pages URLが変わります（<code>ais-lab/board</code>
+              なら <code>https://ais-lab.github.io/board/</code>
               、大文字小文字を区別）。
             </li>
             <li>
@@ -669,7 +669,7 @@ export default function AdminPage() {
                   <code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code>,{" "}
                   <code>NEXT_PUBLIC_API_URL</code>, and{" "}
                   <code>NEXT_PUBLIC_BASE_PATH</code> set to{" "}
-                  <code>/AIS-Dashboard</code> (match the repo name exactly, case
+                  <code>/board</code> (match the repo name exactly, case
                   included).
                 </li>
                 <li>

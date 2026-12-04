@@ -1,13 +1,13 @@
-# AIS-Dashboard
+# AIS Board
 
 Display board for AIS Lab — a Next.js app that turns a Google Drive folder
 into a kiosk-style slideshow. Hosted as a static site on GitHub Pages.
 
-Live: [ais-lab.github.io/AIS-Dashboard](https://ais-lab.github.io/AIS-Dashboard/)
+Live: [ais-lab.github.io/board](https://ais-lab.github.io/board/)
 
 ## Post something on the board
 
-1. Open the [upload page](https://ais-lab.github.io/AIS-Dashboard/upload/) and
+1. Open the upload page, [ais-lab.github.io/board/post](https://ais-lab.github.io/board/post/), and
    sign in with Google.
 2. The first time, click **Request access**. The request goes to
    `ais.aislab@gmail.com`, and you get an email once you are approved.
@@ -15,7 +15,7 @@ Live: [ais-lab.github.io/AIS-Dashboard](https://ais-lab.github.io/AIS-Dashboard/
    screen within two minutes.
 
 People with Editor access to the Drive folder can also add files directly; see
-the [guide](https://ais-lab.github.io/AIS-Dashboard/tutorial/).
+the [guide](https://ais-lab.github.io/board/tutorial/).
 
 ## Admin setup
 
@@ -44,8 +44,8 @@ guides call this the OAuth consent screen.
    your email as the support email, audience **External**, your email as the
    contact. Add no scopes.
 2. Under **Branding**, set **Application home page** to
-   `https://ais-lab.github.io/AIS-Dashboard/`, **Application privacy policy
-   link** to `https://ais-lab.github.io/AIS-Dashboard/privacy/`, and add
+   `https://ais-lab.github.io/board/`, **Application privacy policy
+   link** to `https://ais-lab.github.io/board/privacy/`, and add
    `ais-lab.github.io` under **Authorized domains**. Google won't publish the
    app without these. Leave the logo empty: a logo needs Google's brand
    verification. Without it, the sign-in screen shows the site's address
@@ -71,7 +71,7 @@ guides call this the OAuth consent screen.
    | ----------- | --------------------------------------------------------- |
    | `FOLDER_ID` | The folder ID, same as the `NEXT_PUBLIC_DRIVE_FOLDER_ID` repo variable |
    | `CLIENT_ID` | The client ID from step 2                                 |
-   | `SITE_URL`  | `https://ais-lab.github.io/AIS-Dashboard`                 |
+   | `SITE_URL`  | `https://ais-lab.github.io/board`                         |
 
    To have more than one admin, also add `ADMIN_EMAILS` with a comma-separated
    list. It replaces the default, so include `ais.aislab@gmail.com`.
@@ -88,7 +88,7 @@ guides call this the OAuth consent screen.
    `NEXT_PUBLIC_API_URL` (the web app URL from step 3).
 2. **Actions → Deploy to GitHub Pages → Run workflow**.
 3. When it finishes, open
-   [`/upload`](https://ais-lab.github.io/AIS-Dashboard/upload/) and sign in as
+   [`/upload`](https://ais-lab.github.io/board/upload/) and sign in as
    `ais.aislab@gmail.com`. You should see the upload form.
 4. Before telling the lab, try the member side with a second Google account:
    - Request access, and check that the email reaches `ais.aislab@gmail.com`.
@@ -100,7 +100,7 @@ guides call this the OAuth consent screen.
 ### 5. Set up the monitor
 
 On the computer behind the monitor, open
-[`/setup`](https://ais-lab.github.io/AIS-Dashboard/setup/), copy the command
+[`/setup`](https://ais-lab.github.io/board/setup/), copy the command
 for that system and run it. Nothing needs to be downloaded first. Or run it
 from here, once. You need Google Chrome; on Windows, Edge works too. It opens
 the board full screen now and at every login.
@@ -108,13 +108,13 @@ the board full screen now and at every login.
 macOS or Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1 | iex
+irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1 | iex
 ```
 
 Then turn on automatic login, or after a restart the board waits at the login
@@ -135,7 +135,7 @@ places you can answer it. Reply to the email to reach the person directly.
 [`docs/admin-guide.png`](docs/admin-guide.png) shows the steps in one picture,
 ready to send to a new admin.
 
-- **On the site:** open [`/admin`](https://ais-lab.github.io/AIS-Dashboard/admin/),
+- **On the site:** open [`/admin`](https://ais-lab.github.io/board/admin/),
   sign in, and use **Approve** or **Decline** under "Who can post". This is also
   where you remove someone or make them an admin.
 - **In the `AIS Board members` sheet:** set `status` to `approved` or `rejected`,
@@ -161,7 +161,7 @@ own; admins can change anything.
   - JSON → countdown event card
   - Folder → nested slideshow (1 level deep, weighted random)
 - Display windows are encoded in filenames (e.g. `summer_F20260601T20260831.png`).
-  See [/tutorial](https://ais-lab.github.io/AIS-Dashboard/tutorial/) for the
+  See [/tutorial](https://ais-lab.github.io/board/tutorial/) for the
   full filename rules and an interactive name generator.
 - Folder source can be overridden per-browser via `/admin` (handy for
   testing without redeploying).
@@ -211,7 +211,7 @@ All values are `NEXT_PUBLIC_*` and shipped to the browser.
 | ----------------------------- | ----------------------------------------------------------------------- |
 | `NEXT_PUBLIC_GOOGLE_API_KEY`  | Google Cloud API key with Drive API enabled, restricted by HTTP referrer |
 | `NEXT_PUBLIC_DRIVE_FOLDER_ID` | Default Drive folder ID (can be overridden per-browser via `/admin`)    |
-| `NEXT_PUBLIC_BASE_PATH`       | Subpath when hosted under one (e.g. `/AIS-Dashboard` on GitHub Pages)   |
+| `NEXT_PUBLIC_BASE_PATH`       | Subpath when hosted under one (e.g. `/board` on GitHub Pages)           |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | OAuth client ID for "Sign in with Google"                               |
 | `NEXT_PUBLIC_API_URL`         | URL of the deployed Apps Script web app                                 |
 
