@@ -7,19 +7,19 @@ You need Google Chrome (or Chromium). On Windows, Edge works too.
 
 ## Install
 
-Easiest: open https://ais-lab.github.io/AIS-Dashboard/setup/ on that computer,
+Easiest: open https://ais-lab.github.io/board/setup/ on that computer,
 copy the command and run it. Or copy it from here.
 
 **macOS or Linux**, in Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh | bash
 ```
 
 **Windows**, in PowerShell (no admin rights needed):
 
 ```powershell
-irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1 | iex
+irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1 | iex
 ```
 
 ## Then turn on automatic login
@@ -59,21 +59,21 @@ Mac, or the BIOS setting on a PC.
 | Remove it        | Run the uninstall command (below)                                 |
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh | bash -s -- --url https://example.org/
+curl -fsSL https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh | bash -s -- --url https://example.org/
 ```
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh | bash -s -- --uninstall
 ```
 
 On Windows, the same two:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1))) -Url https://example.org/
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1))) -Url https://example.org/
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.ps1))) -Uninstall
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.ps1))) -Uninstall
 ```
 
 Add `--no-start` (`-NoStart` on Windows) to set it up without opening the board

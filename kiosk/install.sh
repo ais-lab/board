@@ -2,7 +2,7 @@
 # One-command setup for the computer behind the board monitor (macOS, Linux).
 # Opens the board full screen now and at every login.
 #
-#   curl -fsSL https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh | bash
 #
 # Options go after "bash -s --":
 #   --url <url>   Page to show (default: the live board)
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-SCRIPT_URL="https://raw.githubusercontent.com/ais-lab/AIS-Dashboard/main/kiosk/install.sh"
+SCRIPT_URL="https://raw.githubusercontent.com/ais-lab/board/main/kiosk/install.sh"
 APP_DIR="$HOME/.aisboard"
 LAUNCHER="$APP_DIR/start-board.sh"
 LOG="$APP_DIR/board.log"
@@ -169,7 +169,7 @@ uninstall() {
 }
 
 main() {
-  local url="https://ais-lab.github.io/AIS-Dashboard/"
+  local url="https://ais-lab.github.io/board/"
   local start_now=1
   while [ $# -gt 0 ]; do
     case "$1" in
